@@ -1,6 +1,6 @@
 # CleanLite
 
-Utilitaire de nettoyage **prudent** pour Windows 10/11, inspiré de CCleaner. Python + tkinter, aucune dépendance externe, aucune télémétrie, aucun accès réseau.
+Utilitaire de nettoyage prudent pour Windows 10 et 11, inspiré de CCleaner. Il est écrit en Python avec tkinter, sans dépendance externe, et n'accède jamais au réseau, donc aucune télémétrie.
 
 ![Page Nettoyeur après analyse](docs/apercu.png)
 
@@ -14,28 +14,29 @@ cd CleanLite
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-Un raccourci **CleanLite** est créé sur le Bureau et dans le menu Démarrer. Prérequis : Python 3.11+, installable avec `winget install -e --id Python.Python.3.12` (puis ouvrir un nouveau terminal). Sans Git, téléchargez le ZIP depuis GitHub (« Code » → « Download ZIP »), décompressez-le et lancez `install.ps1` depuis ce dossier.
-Désinstallation : `powershell -ExecutionPolicy Bypass -File uninstall.ps1`. Exécutable autonome (optionnel) : `build_exe.ps1` produit `dist\CleanLite.exe`.
+Il faut Python 3.11 ou plus récent, qu'on peut installer avec `winget install -e --id Python.Python.3.12` (ouvrez ensuite un nouveau terminal). Le script crée un raccourci **CleanLite** sur le Bureau et dans le menu Démarrer. Sans Git, téléchargez le ZIP depuis GitHub (bouton « Code », puis « Download ZIP »), décompressez-le et lancez `install.ps1` depuis ce dossier.
+
+Pour désinstaller, lancez `powershell -ExecutionPolicy Bypass -File uninstall.ps1`. Si vous voulez un exécutable autonome, `build_exe.ps1` produit `dist\CleanLite.exe`.
 
 ## Fonctionnalités
 
 | Page | Rôle |
 |---|---|
-| Nettoyeur | Temporaires, corbeille, caches Chrome/Edge/Brave/Firefox (cookies et historique décochés par défaut), miniatures, DNS, rapports d'erreur, journaux, cache Windows Update, cache des polices, éléments récents. « Analyser » montre la taille récupérable, « Nettoyer » le total libéré. |
-| Démarrage | Clés Run HKCU/HKLM, dossier Démarrage, tâches planifiées : activer/désactiver, jamais supprimer. |
-| Programmes | Liste du registre (lecture seule), lance le désinstalleur officiel. |
+| Nettoyeur | Temporaires, corbeille, caches de Chrome, Edge, Brave et Firefox (cookies et historique décochés par défaut), miniatures, DNS, rapports d'erreur, journaux, cache Windows Update, cache des polices, éléments récents. « Analyser » montre la taille récupérable, « Nettoyer » le total libéré. |
+| Démarrage | Clés Run (HKCU et HKLM), dossier Démarrage et tâches planifiées. On peut les activer ou les désactiver, jamais les supprimer. |
+| Programmes | Liste les programmes du registre en lecture seule et lance le désinstalleur officiel. |
 | Analyse disque | Plus gros dossiers et fichiers d'un lecteur, en arrière-plan. |
-| Doublons | Taille puis empreinte blake2b ; envoi à la corbeille uniquement, dossiers système exclus. |
+| Doublons | Compare la taille, puis l'empreinte blake2b. Les doublons partent uniquement à la corbeille, et les dossiers système sont exclus. |
 | Options | Mode simulation, nettoyage hebdomadaire planifié, journal, relance en administrateur. |
 
 ## Sécurité
 
-- Liste blanche stricte : chaque suppression vérifie que le chemin **résolu** (liens, jonctions, `..`) est sous un dossier autorisé.
-- **Mode simulation activé au premier lancement** ; confirmation avant tout nettoyage réel.
-- Fichiers verrouillés ignorés et comptés ; navigateurs ouverts signalés.
-- Tourne en utilisateur standard ; les catégories admin sont grisées, avec un bouton « Relancer en administrateur ».
-- Journal : `%LOCALAPPDATA%\CleanLite\log.txt`.
-- Volontairement absents : nettoyeur de registre, pilotes, services, effacement de l'espace libre, « boost ».
+- Avant chaque suppression, CleanLite vérifie que le chemin **résolu** (liens, jonctions, `..`) se trouve sous un dossier autorisé de la liste blanche.
+- Le mode simulation est activé au premier lancement, et un vrai nettoyage demande toujours une confirmation.
+- Les fichiers verrouillés sont ignorés et comptés. Si un navigateur est ouvert, CleanLite le signale.
+- Il tourne en utilisateur standard. Les catégories qui demandent les droits admin sont grisées, avec un bouton « Relancer en administrateur ».
+- Le journal se trouve dans `%LOCALAPPDATA%\CleanLite\log.txt`.
+- Certaines fonctions manquent exprès, comme le nettoyeur de registre, les pilotes, les services, l'effacement de l'espace libre ou le « boost ».
 
 ## Développement
 
