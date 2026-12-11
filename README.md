@@ -26,7 +26,7 @@ Pour désinstaller, lancez `powershell -ExecutionPolicy Bypass -File uninstall.p
 | Démarrage | Clés Run (HKCU et HKLM), dossier Démarrage et tâches planifiées. On peut les activer ou les désactiver, jamais les supprimer. |
 | Programmes | Liste les programmes du registre en lecture seule et lance le désinstalleur officiel. |
 | Analyse disque | Plus gros dossiers et fichiers d'un lecteur, en arrière-plan. |
-| Doublons | Compare la taille, puis l'empreinte blake2b. Les doublons partent uniquement à la corbeille, et les dossiers système sont exclus. |
+| Doublons | Compare la taille, puis l'empreinte BLAKE2b. Les doublons partent uniquement à la corbeille, et les dossiers système sont exclus. |
 | Options | Mode simulation, nettoyage hebdomadaire planifié, journal, relance en administrateur. |
 
 ## Sécurité
